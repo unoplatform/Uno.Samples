@@ -13,7 +13,7 @@ steps:
     dotnet sln Uno.Samples.generated.sln add (Get-ChildItem -Path $folderPath -Recurse *.csproj)
     $env:MSBuildExtensionsPath = $savedMSBuildExtensionsPath
 
-- task: nventiveCanaryUpdater@5
+- task: unoplatformCanaryUpdater@1
   displayName: 'Canary Update'
   condition: startsWith(variables['Build.SourceBranch'], 'refs/heads/canaries')
   inputs:
@@ -22,7 +22,7 @@ steps:
     useNuGetOrg: true
     mergeBranch: true
     branchToMerge: master
-    nugetUpdaterVersion: '2.3.0-alpha.65'
+    nugetUpdaterVersion: '1.*'
     nugetVersion: dev
     packageAuthor: 'nventive,unoplatform,uno platform'
     summaryFile: '$(Build.ArtifactStagingDirectory)/Summary.md'
